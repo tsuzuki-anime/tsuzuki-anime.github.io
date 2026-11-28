@@ -183,7 +183,7 @@ ${!wl.length && fam ? `<p>No streaming link is known for ${esc(name)} yet, but <
       <div class="fhero-txt">
         <p class="crumb"><a href="${R}">Home</a> <span>›</span> <a href="${R}catalog.html">Anime</a> <span>›</span> ${esc(name)}</p>
         <h1>Where to watch ${esc(name)}?</h1>
-        ${alts.length ? `<p class="alt">Also known as: ${esc(alts.join(" · "))}</p>` : ""}
+        ${alts.length ? `<p class="alt">Also known as: ${alts.map((a) => `<bdi>${esc(a)}</bdi>`).join(" · ")}</p>` : ""}
         <div class="facts">
           <span class="fact">${esc(FORMAT[m.format] || m.format || "Anime")}</span>
           ${m.status ? `<span class="fact">${esc(STATUS[m.status] || m.status)}</span>` : ""}
