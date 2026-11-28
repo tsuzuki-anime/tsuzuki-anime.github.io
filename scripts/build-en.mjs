@@ -64,6 +64,7 @@ export async function buildEn(ctx) {
   };
 
   function page({ path, title, desc, body, rel, jsonld, image }) {
+    image = image || `${SITE}/og-en.png`;
     const canonical = `${SITE}/en/${path}`.replace(/index\.html$/, "");
     const fr = frPathOf(path);
     return `<!doctype html>
@@ -368,7 +369,7 @@ ${adSlot()}`,
     const heroBg = popular.slice(0, 6).map((m) => cover(m)).filter(Boolean);
     const nPlat = data.media.filter((m) => worldLinks(m).length).length;
     await write("index.html", page({
-      path: "index.html", rel: "", image: heroBg[0], title: `${cfg.siteName}: where to watch anime legally, anywhere in the world`,
+      path: "index.html", rel: "", image: `${SITE}/og-en.png`, title: `${cfg.siteName}: where to watch anime legally, anywhere in the world`,
       desc: "Find which legal platform streams any anime in your country (US, Canada, UK, Europe, Latin America, Asia), the weekly release schedule in your time zone, and ideas for tonight.",
       jsonld: { "@context": "https://schema.org", "@type": "WebSite", name: cfg.siteName, url: SITE + "/en/", inLanguage: "en" },
       body: `
