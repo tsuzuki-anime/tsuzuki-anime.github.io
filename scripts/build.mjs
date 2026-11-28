@@ -462,7 +462,7 @@ function animePage(m) {
       <div class="fhero-txt">
         <p class="crumb"><a href="${rel}index.html">Accueil</a> <span>›</span> <a href="${rel}catalogue.html">Animés</a> <span>›</span> ${esc(name)}</p>
         <h1>Où regarder ${esc(name)}&nbsp;?</h1>
-        ${alts.length ? `<p class="alt">Aussi connu sous : ${esc(alts.join(" · "))}</p>` : ""}
+        ${alts.length ? `<p class="alt">Aussi connu sous : ${alts.map((a) => `<bdi>${esc(a)}</bdi>`).join(" · ")}</p>` : ""}
         <div class="facts">
           <span class="fact">${esc(FORMAT_FR[m.format] || m.format || "Animé")}</span>
           ${m.status ? `<span class="fact">${esc(STATUS_FR[m.status] || m.status)}</span>` : ""}
