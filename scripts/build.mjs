@@ -227,6 +227,7 @@ const adSlot = () => (cfg.adsenseClient
   : "");
 
 function page({ path, title, desc, body, rel, jsonld, image }) {
+  image = image || `${SITE}/og.png`;
   const canonical = `${SITE}/${path}`.replace(/index\.html$/, "");
   const enPath = enPathOf(path);
   return `<!doctype html>
@@ -713,7 +714,7 @@ ${mangaHome({ lang: "fr", esc, slugify })}
 <section class="tonight"><h2 class="sec">Qu'est-ce qu'on regarde ce soir&nbsp;?</h2><p class="sub">Choisis ton humeur, on te trouve un animé.</p>
 <div class="moods" id="moods" role="group" aria-label="Humeur"></div><div class="pick" id="pick"></div>
 <script type="application/json" id="pickdata">${JSON.stringify(pickData).replace(/</g, "\\u003c")}</script></section>`;
-  pages.push({ path: "index.html", html: page({ path: "index.html", rel, title: `${cfg.siteName} : où regarder tes animés en streaming légal`, desc: "Trouve sur quelle plateforme légale regarder un animé en France et en Belgique, le calendrier des sorties à l'heure de Paris et Bruxelles et des idées pour ce soir.", body, image: heroBg[0], jsonld: { "@context": "https://schema.org", "@type": "WebSite", name: cfg.siteName, url: SITE + "/" } }) });
+  pages.push({ path: "index.html", html: page({ path: "index.html", rel, title: `${cfg.siteName} : où regarder tes animés en streaming légal`, desc: "Trouve sur quelle plateforme légale regarder un animé en France et en Belgique, le calendrier des sorties à l'heure de Paris et Bruxelles et des idées pour ce soir.", body, image: `${SITE}/og.png`, jsonld: { "@context": "https://schema.org", "@type": "WebSite", name: cfg.siteName, url: SITE + "/" } }) });
 }
 
 // ---------- À propos & 404 ----------
