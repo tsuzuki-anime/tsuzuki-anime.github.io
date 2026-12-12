@@ -811,7 +811,7 @@ const allPaths = [...new Set([...pages.filter((p) => p.path !== "404.html" && p.
 {
   // Sitemap découpé en morceaux de 5 000 URL + un index (Google lit mieux les petits fichiers)
   const urls = allPaths.map((p) => `<url><loc>${esc(`${SITE}/${p}`.replace(/index\.html$/, ""))}</loc><lastmod>${today}</lastmod></url>`);
-  const CHUNK = 5000;
+  const CHUNK = 1000;
   const parts = [];
   for (let i = 0; i < urls.length; i += CHUNK) {
     const name = `sitemap-${parts.length + 1}.xml`;
